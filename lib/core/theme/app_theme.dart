@@ -22,6 +22,12 @@ abstract final class AppTheme {
   );
 
   static const _textTheme = TextTheme(
+    displayLarge: TextStyle(
+      fontSize: 64,
+      height: 1.1,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -2,
+    ),
     headlineMedium: TextStyle(
       fontSize: 28,
       height: 1.2,
@@ -33,10 +39,11 @@ abstract final class AppTheme {
       height: 1.3,
       fontWeight: FontWeight.w600,
     ),
+    // w400 tampak terlalu tipis di iOS pada latar gelap.
     bodyMedium: TextStyle(
       fontSize: 15,
       height: 1.5,
-      fontWeight: FontWeight.w400,
+      fontWeight: FontWeight.w500,
     ),
     labelLarge: TextStyle(
       fontSize: 15,
@@ -69,6 +76,39 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.circular(AppRadius.control),
         ),
       ).copyWith(side: _focusRing),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: AppColors.surfaceRaised,
+      contentTextStyle: _textTheme.bodyMedium?.copyWith(
+        fontFamily: _fontFamily,
+        color: AppColors.textPrimary,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.control),
+      ),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        minimumSize: const Size(0, AppSizes.minTapTarget),
+        foregroundColor: AppColors.textPrimary,
+        selectedForegroundColor: AppColors.onAccent,
+        selectedBackgroundColor: AppColors.accent,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+        side: const BorderSide(color: AppColors.outline),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.control),
+        ),
+      ),
+    ),
+    tabBarTheme: TabBarThemeData(
+      labelColor: AppColors.textPrimary,
+      unselectedLabelColor: AppColors.textSecondary,
+      dividerColor: AppColors.outline,
+      indicator: const UnderlineTabIndicator(
+        borderSide: BorderSide(color: AppColors.accent, width: 4),
+        borderRadius: BorderRadius.all(Radius.circular(2)),
+      ),
     ),
     iconButtonTheme: IconButtonThemeData(style: ButtonStyle(side: _focusRing)),
   );

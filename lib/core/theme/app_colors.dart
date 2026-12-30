@@ -12,6 +12,13 @@ abstract final class AppColors {
   static const accent = Color(0xFF6FE3B0);
   static const onAccent = Color(0xFF0B1F17);
 
+  static const carBody = Color(0xFFE9EEEC);
+  static const carShade = Color(0xFFA7B2B2);
+  static const carGlass = Color(0xFF20282E);
+  static const carTire = Color(0xFF2E373D);
+  static const carTailLight = Color(0xFFD9594C);
+  static const headlight = Color(0xFFFFF3D1);
+
   static const error = Color(0xFFFF9384);
   static const onError = Color(0xFF2B0A05);
 }

@@ -7,20 +7,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers/fakes.dart';
+
 Finder _tab(String label) =>
     find.descendant(of: find.byType(AppNavBar), matching: find.text(label));
 
 void main() {
   testWidgets('setiap tab membuka halamannya', (tester) async {
-    await tester.pumpWidget(const KelanaApp());
+    await tester.pumpWidget(KelanaApp(dependencies: fakeDependencies()));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Ringkasan baterai'), findsOneWidget);
+    expect(find.text('352 km'), findsOneWidget);
 
     for (final (label, content) in [
-      ('Mobil', 'Status dan kontrol'),
+      ('Mobil', 'Kap depan'),
       ('Dokumen', 'STNK'),
       ('Akun', 'Profil dan pengaturan'),
-      ('Beranda', 'Ringkasan baterai'),
+      ('Beranda', '352 km'),
     ]) {
       await tester.tap(_tab(label));
       await tester.pumpAndSettle();
@@ -38,7 +40,7 @@ void main() {
   });
 
   testWidgets('tab dapat dibuka dengan keyboard', (tester) async {
-    await tester.pumpWidget(const KelanaApp());
+    await tester.pumpWidget(KelanaApp(dependencies: fakeDependencies()));
     await tester.pumpAndSettle();
 
     Focus.of(tester.element(_tab('Mobil'))).requestFocus();
@@ -46,25 +48,28 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Status dan kontrol'), findsOneWidget);
+    expect(find.text('Kap depan'), findsOneWidget);
   });
 
   testWidgets('rute tak dikenal bisa kembali ke Beranda', (tester) async {
     await tester.pumpWidget(
-      KelanaApp(router: createAppRouter(initialLocation: '/tidak-ada')),
+      KelanaApp(
+        dependencies: fakeDependencies(),
+        router: createAppRouter(initialLocation: '/tidak-ada'),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.text('Halaman tidak ditemukan'), findsOneWidget);
 
     await tester.tap(find.text('Kembali ke Beranda'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Ringkasan baterai'), findsOneWidget);
+    expect(find.text('352 km'), findsOneWidget);
   });
 
   // go_router hanya mengenali MaterialApp dari material_ui. Dengan
   // flutter/material.dart, transisi dan swipe-back iOS hilang tanpa error.
   testWidgets('rute memakai transisi Material', (tester) async {
-    await tester.pumpWidget(const KelanaApp());
+    await tester.pumpWidget(KelanaApp(dependencies: fakeDependencies()));
     await tester.pumpAndSettle();
 
     final route = ModalRoute.of(tester.element(find.byType(HomePage)));
@@ -78,9 +83,14 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
 
-    await tester.pumpWidget(const KelanaApp());
+    await tester.pumpWidget(KelanaApp(dependencies: fakeDependencies()));
     await tester.pumpAndSettle();
+    for (var i = 0; i < 8; i++) {
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.pumpAndSettle();
+    }
 
     expect(tester.takeException(), isNull);
+    expect(find.text('Baterai terpakai'), findsOneWidget);
   });
 }
