@@ -28,14 +28,16 @@ void main() {
     expect(spot(CarPart.power).visiblePoint(behind, hood: 0), isNotNull);
   });
 
-  test('titik lampu dan kap ikut terangkat bersama kap', () {
+  test('hanya titik kap yang ikut terangkat bersama kap', () {
     final eye = CarView.overview.eye;
-    for (final part in [CarPart.lights, CarPart.hood]) {
+    for (final part in [CarPart.hood, CarPart.lights, CarPart.tires]) {
       final closed = spot(part).visiblePoint(eye, hood: 0)!;
       final open = spot(part).visiblePoint(eye, hood: 1)!;
-      expect(open.y, greaterThan(closed.y), reason: '$part');
+      expect(
+        open.y,
+        part == CarPart.hood ? greaterThan(closed.y + 0.2) : closed.y,
+        reason: '$part',
+      );
     }
-    final tire = spot(CarPart.tires);
-    expect(tire.visiblePoint(eye, hood: 1), tire.visiblePoint(eye, hood: 0));
   });
 }

@@ -22,7 +22,7 @@ void main() {
   });
 
   test('titik dalam sumbu mobil terangkat, dan diam saat tertutup', () {
-    final hood = Vector3(0, 0.84, 1.75);
+    final hood = Vector3(0, 0.7, 2.1);
     expect(CarHoodSwing(0).placeOnCar(hood).distanceTo(hood), closeTo(0, 1e-6));
     final opened = CarHoodSwing(1).placeOnCar(hood);
     expect(opened.y, greaterThan(hood.y + 0.2));

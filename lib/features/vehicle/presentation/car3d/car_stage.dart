@@ -59,7 +59,10 @@ class CarStage extends StatefulWidget {
 class _CarStageState extends State<CarStage> {
   /// Setengah lebar pandangan pada jarak satu meter.
   static const _halfWidth = 0.43;
-  static const _widestAspect = 1.7;
+
+  /// Setengah tinggi pandangan paling sedikit, supaya mobil tidak terpotong
+  /// atas bawah di panggung yang pendek.
+  static const _minHalfHeight = 0.467;
   static const _radiansPerPixel = 0.011;
   static const _stepRadians = math.pi / 4;
   static const _hotspotReach = 26.0;
@@ -188,7 +191,7 @@ class _CarStageState extends State<CarStage> {
   PerspectiveCamera _camera() {
     final view = _rig.view;
     final aspect = _size.isEmpty ? 1.0 : _size.aspectRatio;
-    final halfHeight = _halfWidth / math.min(aspect, _widestAspect);
+    final halfHeight = math.max(_halfWidth / aspect, _minHalfHeight);
     // Menggeser kamera dan sasarannya bersamaan memindahkan mobil di layar
     // tanpa mengubah sudut pandangnya.
     final lift = Vector3(

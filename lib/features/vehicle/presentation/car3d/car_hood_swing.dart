@@ -12,9 +12,9 @@ class CarHoodSwing {
   CarHoodSwing(double openness)
     : angle = -Curves.easeInOut.transform(openness) * _openRadians;
 
-  static const _openRadians = 0.6;
-  static const hingeY = 1.18;
-  static const hingeZ = 0.68;
+  static const _openRadians = 0.9;
+  static const hingeY = 0.88;
+  static const hingeZ = 0.62;
 
   /// Titik asal kap, dalam sumbu mobil.
   static const _originY = 0.176;

@@ -8,7 +8,7 @@ memuatnya dibuang di sini.
 
     python3 tool/prepare_car_model.py CarConcept.glb assets/models/car.glb
 
-Butuh Pillow.
+Butuh Pillow dan numpy.
 """
 
 import io
@@ -17,6 +17,8 @@ import struct
 import sys
 
 from PIL import Image
+
+from car_front import split_front
 
 LOGO_TEXTURE_IMAGES = {3, 10, 11}  # Logo di emisi/pelat, dan dinding ban.
 DROPPED_NODES = {
@@ -99,6 +101,7 @@ def main(source, target):
     for index, material in enumerate(gltf["materials"]):
         material.setdefault("name", f"Trim{index}")
         restyle(material, gltf)
+    binary = split_front(gltf, binary)
 
     # Hanya simpan yang masih terpakai, dengan indeks baru.
     kept = {k: [] for k in ("nodes", "meshes", "materials", "textures", "images")}
@@ -204,7 +207,8 @@ def main(source, target):
         "asset": {
             "version": "2.0",
             "copyright": "CC BY 4.0, Eric Chadwick / Darmstadt Graphics Group "
-            "GmbH, 2024. Modified: logos removed, repainted, simplified.",
+            "GmbH, 2024. Modified: logos removed, repainted, simplified, "
+            "hood panel separated, front trunk added.",
         },
         "scene": 0,
         "scenes": [{"nodes": [r for r in roots if r is not None]}],

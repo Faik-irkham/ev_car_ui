@@ -6,4 +6,4 @@ Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarC
 
 Licensed under the Creative Commons Attribution 4.0 International License: https://creativecommons.org/licenses/by/4.0/legalcode
 
-Changes made for this app: Khronos logos, wipers, and steering wheel emblem removed, body repainted, glass and lights simplified, and textures reduced.
+Changes made for this app: Khronos logos, wipers, and steering wheel emblem removed, body repainted, glass and lights simplified, textures reduced, hood panel separated from the front body, and a front trunk added.

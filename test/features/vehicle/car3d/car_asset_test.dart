@@ -21,6 +21,19 @@ void main() {
     );
   });
 
+  test('hanya panel kap yang terangkat, dan di bawahnya ada bagasi', () {
+    final nodes = (gltf['nodes'] as List).cast<Map<String, dynamic>>();
+    List<Object?> childrenOf(String name) => [
+      for (final i
+          in nodes.singleWhere((n) => n['name'] == name)['children'] as List)
+        nodes[i as int]['name'],
+    ];
+    expect(childrenOf('BodyHood'), isNot(contains('BodyHeadlights')));
+    expect(childrenOf('BodyNose'), contains('BodyHeadlights'));
+    expect(names, contains('InteriorFrontTrunk'));
+    expect(names, isNot(contains('Engine')));
+  });
+
   test('logo pembuat model tidak ikut, dan atribusinya ada', () {
     expect(names, isNot(contains('InteriorSteeringEmblem')));
     expect((gltf['images'] as List).length, 9);

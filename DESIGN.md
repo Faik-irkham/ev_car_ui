@@ -17,6 +17,7 @@ Dial: ENERGY 3 / RHYTHM 2 / MOTION 2
 | Sentuhan pada mobil | Geser mendatar memutar, ketuk bagian mendekatkan kamera dan membuka kontrolnya | Tiap ketukan punya tombol yang setara di bilah bagian |
 | Titik fokus Beranda | Sisa jarak setinggi seperempat panggung, berdiri di belakang mobil | Pertanyaan pertama pemilik mobil listrik adalah seberapa jauh masih bisa berjalan. Satuannya di atas karena kaki angkanya tertutup mobil |
 | Panggung | Selebar layar, dengan aspal basah yang memantulkan mobil dan gradasi tipis di cakrawala | Mobil terasa berada di suatu tempat, dan gradasinya memisahkan mobil dari langit |
+| Isi di bawah kap | Bagasi depan berisi kotak dan kabel pengisi daya | Mobil listrik tidak punya mesin di depan. Hanya panel kap yang terangkat, lampu dan spatbor tetap di tempat |
 | Titik sentuh | Lingkaran kecil yang menempel pada bagian mobil, mint saat terpilih | Menunjukkan bagian mana yang bisa diketuk |
 | Letak kontrol | Selalu bersebelahan dengan mobil: di tab Mobil mobilnya menetap di atas lembar kontrol, di Beranda tombolnya tepat di bawah mobil | Hasil setiap perintah terlihat di mobil tanpa menggulir |
 | Tombol cepat | Lingkaran 68, terisi mint saat menyala | Statusnya terbaca sekilas. Hanya tiga kontrol ini yang bulat besar |

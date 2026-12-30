@@ -20,9 +20,10 @@ class CarView {
     null => overview,
     // Dari samping depan, supaya jalan yang disorot ikut terlihat.
     CarPart.lights => _degrees(52, 15, 5.6, (0.2, 0.45, 2.2)),
-    CarPart.cabin => _degrees(56, 32, 5.2, (0, 0.65, 0)),
+    CarPart.cabin => _degrees(66, 30, 5.4, (0.3, 0.65, 0.3)),
     CarPart.tires => _degrees(62, 6, 4.4, (0.9, 0.45, 1.1)),
-    CarPart.hood => _degrees(34, 18, 5.4, (0, 0.75, 1)),
+    // Cukup tinggi untuk melihat isi bagasi depan.
+    CarPart.hood => _degrees(50, 24, 5, (0.4, 0.75, 1.2)),
     CarPart.doors => _degrees(76, 9, 5.8, (0.4, 0.6, 0.1)),
     CarPart.power => _degrees(146, 13, 5, (0, 0.6, -1)),
   };

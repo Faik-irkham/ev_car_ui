@@ -113,7 +113,11 @@ class CarModel {
         return name.endsWith('Window') ? CarPart.cabin : CarPart.doors;
       }
       if (name == 'BodyHeadlights') return CarPart.lights;
-      if (name.startsWith('BodyHood')) return CarPart.hood;
+      if (name.startsWith('BodyHood') ||
+          name == 'BodyNose' ||
+          name == 'InteriorFrontTrunk') {
+        return CarPart.hood;
+      }
       if (name.startsWith('BodyRear') || name.startsWith('BodyTail')) {
         return CarPart.power;
       }
@@ -195,7 +199,7 @@ class _CarBody {
         ..renderOrder = -2
         ..shadowCastingMode = ShadowCastingMode.off
         ..raycastable = false;
-      if (node.name.startsWith('Interior') || node.name == 'Engine') {
+      if (node.name.startsWith('Interior')) {
         node.visible = false;
       }
       node.children.forEach(visit);
