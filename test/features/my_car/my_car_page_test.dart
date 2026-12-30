@@ -5,10 +5,10 @@ import 'package:ev_car_ui/app/router/app_router.dart';
 import 'package:ev_car_ui/app/router/app_routes.dart';
 import 'package:ev_car_ui/core/error/failure.dart';
 import 'package:ev_car_ui/features/my_car/presentation/widgets/car_illustration.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../helpers/clipboard.dart';
 import '../../helpers/fakes.dart';
 
 void main() {
@@ -54,27 +54,12 @@ void main() {
   });
 
   testWidgets('menyalin nomor rangka', (tester) async {
-    String? copied;
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      SystemChannels.platform,
-      (call) async {
-        if (call.method == 'Clipboard.setData') {
-          copied = (call.arguments as Map)['text'] as String;
-        }
-        return null;
-      },
-    );
-    addTearDown(
-      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        SystemChannels.platform,
-        null,
-      ),
-    );
+    final copied = recordClipboard(tester);
     await open(tester);
 
     await tester.tap(find.byTooltip('Salin nomor rangka'));
     await tester.pumpAndSettle();
-    expect(copied, 'CONTOH00000000001');
+    expect(copied, ['CONTOH00000000001']);
     expect(find.text('Nomor rangka disalin.'), findsOneWidget);
   });
 

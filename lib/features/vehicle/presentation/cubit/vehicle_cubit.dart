@@ -41,6 +41,11 @@ class VehicleCubit extends Cubit<VehicleState> {
     (vehicle) => _repository.setLocked(!vehicle.isLocked),
   );
 
+  /// Aman dipanggil setelah menunggu konfirmasi, karena tidak bergantung pada
+  /// status saat tombol ditekan.
+  Future<void> unlock() =>
+      _perform(VehicleAction.lock, (_) => _repository.setLocked(false));
+
   Future<void> toggleClimate() => _perform(
     VehicleAction.climate,
     (vehicle) => _repository.setClimateOn(!vehicle.isClimateOn),

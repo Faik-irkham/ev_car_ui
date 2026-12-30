@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/widgets/adaptive_pair.dart';
+import '../../../settings/presentation/cubit/settings_cubit.dart';
 import '../cubit/vehicle_cubit.dart';
 import '../cubit/vehicle_state.dart';
+import 'confirm_unlock.dart';
 import 'lock_card.dart';
 import 'switch_card.dart';
 
@@ -25,7 +27,7 @@ class PrimaryControls extends StatelessWidget {
         LockCard(
           isLocked: vehicle.isLocked,
           isPending: state.isPending(VehicleAction.lock),
-          onToggle: cubit.toggleLock,
+          onToggle: () => _toggleLock(context),
         ),
         AdaptivePair(
           first: SwitchCard(
@@ -45,5 +47,14 @@ class PrimaryControls extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  Future<void> _toggleLock(BuildContext context) async {
+    final cubit = context.read<VehicleCubit>();
+    final needsConfirmation =
+        state.vehicle.isLocked &&
+        context.read<SettingsCubit>().state.confirmUnlock;
+    if (!needsConfirmation) return cubit.toggleLock();
+    if (await confirmUnlock(context)) await cubit.unlock();
   }
 }

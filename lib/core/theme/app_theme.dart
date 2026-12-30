@@ -77,6 +77,20 @@ abstract final class AppTheme {
         ),
       ).copyWith(side: _focusRing),
     ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: AppColors.surface,
+      titleTextStyle: _textTheme.titleMedium?.copyWith(
+        fontFamily: _fontFamily,
+        color: AppColors.textPrimary,
+      ),
+      contentTextStyle: _textTheme.bodyMedium?.copyWith(
+        fontFamily: _fontFamily,
+        color: AppColors.textSecondary,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.card),
+      ),
+    ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: AppColors.surfaceRaised,

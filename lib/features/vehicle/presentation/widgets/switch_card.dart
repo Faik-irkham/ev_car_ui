@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_dimens.dart';
+import '../../../../core/widgets/app_switch.dart';
 import '../../../../core/widgets/surface_card.dart';
 
 class SwitchCard extends StatelessWidget {
@@ -33,12 +34,9 @@ class SwitchCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Icon(icon, color: isOn ? colors.primary : colors.onSurface),
-                Switch.adaptive(
+                AppSwitch(
                   value: isOn,
                   onChanged: isPending ? null : (_) => onToggle(),
-                  activeTrackColor: colors.primary,
-                  activeThumbColor: colors.onPrimary,
-                  inactiveTrackColor: colors.outline,
                 ),
               ],
             ),

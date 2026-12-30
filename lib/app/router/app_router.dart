@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../features/account/presentation/pages/account_page.dart';
-import '../../features/documents/presentation/pages/documents_page.dart';
+import '../../features/document/presentation/pages/documents_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/my_car/presentation/pages/my_car_page.dart';
 import '../shell/app_shell.dart';

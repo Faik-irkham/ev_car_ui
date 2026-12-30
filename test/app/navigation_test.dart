@@ -20,8 +20,8 @@ void main() {
 
     for (final (label, content) in [
       ('Mobil', 'Kap depan'),
-      ('Dokumen', 'STNK'),
-      ('Akun', 'Profil dan pengaturan'),
+      ('Dokumen', 'Riwayat servis'),
+      ('Akun', 'Pengaturan'),
       ('Beranda', '352 km'),
     ]) {
       await tester.tap(_tab(label));

@@ -4,25 +4,32 @@ import '../../../../core/format/number_text.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/large_text.dart';
 import '../../../../core/widgets/adaptive_pair.dart';
+import '../../../../core/widgets/labeled_value.dart';
+import '../../../settings/domain/entities/app_settings.dart';
+import '../../../settings/presentation/pressure_text.dart';
 import '../../../vehicle/domain/entities/vehicle.dart';
 import '../../../vehicle/presentation/widgets/light_mode_label.dart';
 import 'car_illustration.dart';
-import 'labeled_value.dart';
 
 /// Mobil tampak atas dengan status tiap bagian di kiri dan kanannya.
 class VehicleDiagram extends StatelessWidget {
-  const VehicleDiagram({super.key, required this.vehicle});
+  const VehicleDiagram({
+    super.key,
+    required this.vehicle,
+    required this.pressureUnit,
+  });
 
   static const _carWidth = 156.0;
 
   final Vehicle vehicle;
+  final PressureUnit pressureUnit;
 
   @override
   Widget build(BuildContext context) {
     final left = [
       ('Lampu', vehicle.lightMode.label),
       ('Kabin', '${formatNumber(vehicle.cabinTemperatureCelsius)} °C'),
-      ('Ban', '${formatNumber(vehicle.tirePressureBar)} bar'),
+      ('Ban', formatPressure(vehicle.tirePressureBar, pressureUnit)),
     ];
     final right = [
       ('Kap depan', vehicle.isHoodOpen ? 'Terbuka' : 'Tertutup'),

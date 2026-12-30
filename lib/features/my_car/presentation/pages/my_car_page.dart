@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/widgets/app_page.dart';
+import '../../../settings/presentation/cubit/settings_cubit.dart';
 import '../../../vehicle/presentation/cubit/vehicle_cubit.dart';
 import '../../../vehicle/presentation/widgets/vehicle_state_builder.dart';
 import '../widgets/my_car_tabs.dart';
@@ -28,7 +29,12 @@ class MyCarPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              VehicleDiagram(vehicle: state.vehicle),
+              VehicleDiagram(
+                vehicle: state.vehicle,
+                pressureUnit: context.select(
+                  (SettingsCubit settings) => settings.state.pressureUnit,
+                ),
+              ),
               const SizedBox(height: AppSpacing.lg),
               MyCarTabs(state: state),
             ],
