@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/app_nav_bar.dart';
 import '../../features/vehicle/presentation/widgets/vehicle_failure_listener.dart';
+import '../../features/vehicle/presentation/widgets/vehicle_haptics.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
@@ -21,7 +22,9 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       // Konten bergulir di belakang navbar yang mengambang.
       extendBody: true,
-      body: VehicleFailureListener(child: navigationShell),
+      body: VehicleFailureListener(
+        child: VehicleHaptics(child: navigationShell),
+      ),
       bottomNavigationBar: AppNavBar(
         items: _items,
         currentIndex: navigationShell.currentIndex,

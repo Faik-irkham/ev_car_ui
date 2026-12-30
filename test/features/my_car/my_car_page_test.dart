@@ -4,21 +4,28 @@ import 'package:ev_car_ui/app/app.dart';
 import 'package:ev_car_ui/app/router/app_router.dart';
 import 'package:ev_car_ui/app/router/app_routes.dart';
 import 'package:ev_car_ui/core/error/failure.dart';
-import 'package:ev_car_ui/features/my_car/presentation/widgets/car_illustration.dart';
+import 'package:ev_car_ui/features/vehicle/presentation/widgets/car_illustration.dart';
+import 'package:ev_car_ui/features/my_car/presentation/widgets/car_part_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/clipboard.dart';
 import '../../helpers/fakes.dart';
 
+const _parts = ['Lampu', 'Kabin', 'Ban', 'Kap', 'Kunci', 'Daya'];
+
 void main() {
   late FakeVehicleDataSource vehicle;
 
-  setUp(() => vehicle = FakeVehicleDataSource());
+  setUp(() {
+    vehicle = FakeVehicleDataSource();
+    WidgetController.hitTestWarningShouldBeFatal = true;
+  });
+  tearDown(() => WidgetController.hitTestWarningShouldBeFatal = false);
 
   Future<void> open(
     WidgetTester tester, {
-    Size size = const Size(402, 1400),
+    Size size = const Size(402, 874),
     double textScale = 1,
   }) async {
     tester.view.physicalSize = size;
@@ -35,17 +42,40 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  bool lightsOn(WidgetTester tester) =>
-      tester.widget<CarIllustration>(find.byType(CarIllustration)).areLightsOn;
+  Finder part(String label) =>
+      find.descendant(of: find.byType(CarPartBar), matching: find.text(label));
 
-  testWidgets('menampilkan status dan identitas mobil', (tester) async {
-    await open(tester);
+  Future<void> select(WidgetTester tester, String label) async {
+    if (!part(label).hitTestable().tryEvaluate()) {
+      // Di layar pendek, bilahnya ikut tergulir dan bisa tertutup navbar.
+      final scrollable = find.byType(Scrollable).first;
+      tester.state<ScrollableState>(scrollable).position.jumpTo(0);
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(part(label), 100, scrollable: scrollable);
+      await Scrollable.ensureVisible(
+        tester.element(part(label)),
+        alignment: 0.4,
+      );
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(part(label));
+    await tester.pumpAndSettle();
+  }
+
+  CarIllustration car(WidgetTester tester) =>
+      tester.widget(find.byType(CarIllustration));
+
+  testWidgets('menampilkan status tiap bagian dan identitas mobil', (
+    tester,
+  ) async {
+    await open(tester, size: const Size(402, 1400));
     for (final text in [
+      'Otomatis',
       '24 °C',
       '2,4 bar',
-      'Terkunci',
       'Tertutup',
-      'Tidak dicolok',
+      'Terkunci',
+      '72%',
       'CONTOH00000000001',
       '97% dari kapasitas saat baru',
     ]) {
@@ -53,79 +83,118 @@ void main() {
     }
   });
 
-  testWidgets('menyalin nomor rangka', (tester) async {
-    final copied = recordClipboard(tester);
+  testWidgets('mobil tetap terlihat saat isi halaman digulir', (tester) async {
     await open(tester);
+    final before = tester.getRect(find.byType(CarIllustration));
 
-    await tester.tap(find.byTooltip('Salin nomor rangka'));
+    await tester.drag(find.byType(ListView), const Offset(0, -400));
     await tester.pumpAndSettle();
-    expect(copied, ['CONTOH00000000001']);
-    expect(find.text('Nomor rangka disalin.'), findsOneWidget);
+    expect(find.text('Buka kunci').hitTestable(), findsNothing);
+    expect(tester.getRect(find.byType(CarIllustration)), before);
+
+    // Memilih bagian membawa kontrolnya kembali terlihat.
+    await select(tester, 'Kap');
+    expect(find.text('Buka kap').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('tiap kontrol terlihat bersama mobil tanpa menggulir', (
+    tester,
+  ) async {
+    await open(tester, size: const Size(375, 667));
+    for (final (label, control) in [
+      ('Lampu', find.byWidgetPredicate((w) => w is SegmentedButton)),
+      ('Kabin', find.byType(Switch)),
+      ('Kap', find.text('Buka kap')),
+      ('Kunci', find.text('Buka kunci')),
+    ]) {
+      await select(tester, label);
+      expect(control.hitTestable(), findsOneWidget, reason: label);
+      expect(find.byType(CarIllustration).hitTestable(), findsOneWidget);
+    }
+  });
+
+  testWidgets('kap dibuka dan ditutup dari aplikasi', (tester) async {
+    await open(tester);
+    await select(tester, 'Kap');
+    expect(car(tester).isHoodOpen, isFalse);
+
+    await tester.tap(find.text('Buka kap'));
+    await tester.pumpAndSettle();
+    expect(car(tester).isHoodOpen, isTrue);
+    expect(find.text('Kap terbuka'), findsOneWidget);
+
+    vehicle.failure = const ConnectionFailure();
+    await tester.tap(find.text('Tutup kap'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Kap gagal digerakkan'), findsOneWidget);
+    expect(car(tester).isHoodOpen, isTrue);
   });
 
   testWidgets('mode lampu berubah setelah mobil mengonfirmasi', (tester) async {
     await open(tester);
-    await tester.tap(find.text('Kontrol'));
-    await tester.pumpAndSettle();
+    await select(tester, 'Lampu');
     expect(find.text('Menyala sendiri saat gelap'), findsOneWidget);
     vehicle.gate = Completer();
 
-    final onSegment = find.descendant(
-      of: find.byWidgetPredicate((w) => w is SegmentedButton),
-      matching: find.text('Menyala'),
-    );
-    await tester.tap(onSegment);
+    await tester.tap(find.text('Menyala'));
     await tester.pump();
     expect(find.text('Mengirim'), findsOneWidget);
-    expect(lightsOn(tester), isFalse);
+    expect(car(tester).areLightsOn, isFalse);
 
     vehicle.gate!.complete();
     await tester.pumpAndSettle();
     expect(find.text('Menyala terus'), findsOneWidget);
-    expect(lightsOn(tester), isTrue);
+    expect(car(tester).areLightsOn, isTrue);
   });
 
-  testWidgets('lampu gagal diubah memunculkan pesan', (tester) async {
+  testWidgets('AC dan alarm diatur dari bagiannya', (tester) async {
     await open(tester);
-    await tester.tap(find.text('Kontrol'));
+    await select(tester, 'Kabin');
+    await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
-    vehicle.failure = const ConnectionFailure();
+    expect(find.text('Menyala'), findsOneWidget);
 
-    await tester.tap(find.text('Mati').last);
+    await select(tester, 'Kunci');
+    await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Lampu gagal diubah'), findsOneWidget);
-    expect(find.text('Menyala sendiri saat gelap'), findsOneWidget);
+    expect(find.text('Mati'), findsOneWidget);
   });
 
   testWidgets('kunci yang dibuka di sini ikut berubah di Beranda', (
     tester,
   ) async {
     await open(tester);
-    await tester.tap(find.text('Kontrol'));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Buka kunci'));
     await tester.pumpAndSettle();
-    expect(find.text('Tidak terkunci'), findsOneWidget);
+    expect(find.text('Mobil tidak terkunci'), findsOneWidget);
 
     await tester.tap(find.text('Beranda'));
     await tester.pumpAndSettle();
-    expect(find.text('Mobil tidak terkunci'), findsOneWidget);
+    expect(find.text('Terbuka'), findsOneWidget);
   });
 
-  testWidgets('kontras, label, dan area sentuh terpenuhi', (tester) async {
+  testWidgets('pilihan dilepas lewat ketukan ulang atau tombolnya', (
+    tester,
+  ) async {
     await open(tester);
-    for (final tab in ['Ringkasan', 'Kontrol']) {
-      await tester.tap(find.text(tab));
-      await tester.pumpAndSettle();
-      await expectLater(tester, meetsGuideline(textContrastGuideline));
-      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
-    }
+    await select(tester, 'Kap');
+    expect(
+      tester.getSemantics(part('Kap')),
+      isSemantics(isButton: true, isSelected: true, hasTapAction: true),
+    );
+    await select(tester, 'Kap');
+    expect(find.text('Buka kap'), findsNothing);
+
+    await select(tester, 'Ban');
+    expect(find.text('Tekanan ban'), findsOneWidget);
+    await tester.tap(find.byTooltip('Lihat seluruh mobil'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tekanan ban'), findsNothing);
+    expect(find.byTooltip('Lihat seluruh mobil'), findsNothing);
   });
 
-  testWidgets('kap terbuka dan pengisi daya tercolok terlihat', (tester) async {
+  testWidgets('pengisi daya yang tercolok terlihat', (tester) async {
     vehicle.overrides = {
-      'is_hood_open': true,
       'battery': {
         'level_percent': 72,
         'health_percent': 97,
@@ -134,54 +203,45 @@ void main() {
       },
     };
     await open(tester);
-
-    expect(
-      find.bySemanticsLabel('Ilustrasi mobil tampak atas'),
-      findsOneWidget,
-    );
-    expect(find.text('Terbuka'), findsOneWidget);
-    expect(find.text('Dicolok'), findsOneWidget);
-    expect(
-      tester.widget<CarIllustration>(find.byType(CarIllustration)).isHoodOpen,
-      isTrue,
-    );
+    await select(tester, 'Daya');
+    expect(find.text('Pengisi daya terhubung'), findsOneWidget);
+    expect(find.text('72%, sekitar 352 km'), findsOneWidget);
   });
 
-  testWidgets('tab memudar, atau langsung berganti saat Reduce Motion', (
-    tester,
-  ) async {
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
-    await open(tester);
+  testWidgets('menyalin nomor rangka', (tester) async {
+    final copied = recordClipboard(tester);
+    await open(tester, size: const Size(402, 1400));
 
-    await tester.tap(find.text('Kontrol'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('Nomor pelat'), findsOneWidget);
-    expect(find.text('Lampu depan'), findsOneWidget);
+    await tester.tap(find.byTooltip('Salin nomor rangka'));
     await tester.pumpAndSettle();
-    expect(find.text('Nomor pelat'), findsNothing);
-
-    tester.platformDispatcher.accessibilityFeaturesTestValue =
-        const FakeAccessibilityFeatures(disableAnimations: true);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Ringkasan'));
-    await tester.pump();
-    await tester.pump();
-    expect(find.text('Nomor pelat'), findsOneWidget);
-    expect(find.text('Lampu depan'), findsNothing);
+    expect(copied, ['CONTOH00000000001']);
+    expect(find.text('Nomor rangka disalin.'), findsOneWidget);
   });
 
-  for (final scale in [1.0, 1.3, 2.0]) {
-    testWidgets('tidak overflow di lebar 320 dengan teks ${scale}x', (
+  testWidgets('kontras, label, dan area sentuh terpenuhi', (tester) async {
+    await open(tester, size: const Size(402, 1400));
+    for (final label in _parts) {
+      await select(tester, label);
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+    }
+  });
+
+  for (final (size, scale) in [
+    (const Size(320, 568), 1.0),
+    (const Size(320, 700), 1.3),
+    (const Size(320, 700), 2.0),
+    (const Size(874, 402), 1.0),
+  ]) {
+    testWidgets('tidak overflow di $size dengan teks ${scale}x', (
       tester,
     ) async {
-      await open(tester, size: const Size(320, 2800), textScale: scale);
-      await tester.ensureVisible(find.text('Kontrol'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Kontrol'));
-      await tester.pumpAndSettle();
-      expect(find.text('Lampu depan'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+      await open(tester, size: size, textScale: scale);
+      for (final label in _parts) {
+        await select(tester, label);
+        expect(tester.takeException(), isNull, reason: label);
+      }
     });
   }
 }

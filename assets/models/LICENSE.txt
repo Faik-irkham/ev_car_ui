@@ -1,0 +1,9 @@
+Car Concept
+
+Copyright 2024 Darmstadt Graphics Group GmbH. Model and textures by Eric Chadwick, based on a CC0 model by Unity Fan.
+
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+
+Licensed under the Creative Commons Attribution 4.0 International License: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Changes made for this app: Khronos logos, wipers, and steering wheel emblem removed, body repainted, glass and lights simplified, and textures reduced.

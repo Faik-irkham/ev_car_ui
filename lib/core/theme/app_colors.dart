@@ -6,6 +6,9 @@ abstract final class AppColors {
   static const surfaceRaised = Color(0xFF283138);
   static const outline = Color(0xFF3A454D);
 
+  /// Cakrawala di belakang mobil, di bawah teks setinggi apa pun.
+  static const nightHorizon = Color(0xFF26323A);
+
   static const textPrimary = Color(0xFFF1F5F3);
   static const textSecondary = Color(0xFFA9B5B6);
 

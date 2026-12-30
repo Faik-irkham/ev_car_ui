@@ -2,11 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/widgets/adaptive_pair.dart';
-import '../../../vehicle/presentation/widgets/primary_controls.dart';
+import '../../../vehicle/presentation/widgets/quick_controls.dart';
 import '../../../vehicle/presentation/widgets/vehicle_state_builder.dart';
 import 'brake_pads_card.dart';
 import 'parking_card.dart';
-import 'range_overview.dart';
 
 class VehicleSection extends StatelessWidget {
   const VehicleSection({super.key});
@@ -19,9 +18,7 @@ class VehicleSection extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            RangeOverview(info: vehicle.info, battery: vehicle.battery),
-            const SizedBox(height: AppSpacing.xl),
-            PrimaryControls(state: state),
+            QuickControls(state: state),
             const SizedBox(height: AppSpacing.xl),
             AdaptivePair(
               first: ParkingCard(distanceMeters: vehicle.parkedDistanceMeters),

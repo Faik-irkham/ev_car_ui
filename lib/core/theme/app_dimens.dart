@@ -10,6 +10,7 @@ abstract final class AppRadius {
   static const double control = 12;
   static const double card = 20;
   static const double navBar = 28;
+  static const double sheet = 28;
 }
 
 abstract final class AppSizes {

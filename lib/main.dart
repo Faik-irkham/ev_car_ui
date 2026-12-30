@@ -7,12 +7,15 @@ import 'app/di/app_dependencies.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  LicenseRegistry.addLicense(_fontLicense);
+  LicenseRegistry.addLicense(_assetLicenses);
   runApp(KelanaApp(dependencies: await AppDependencies.createMock()));
 }
 
-Stream<LicenseEntry> _fontLicense() async* {
+Stream<LicenseEntry> _assetLicenses() async* {
   yield LicenseEntryWithLineBreaks([
     'Plus Jakarta Sans',
   ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+  yield LicenseEntryWithLineBreaks([
+    'Model mobil 3D',
+  ], await rootBundle.loadString('assets/models/LICENSE.txt'));
 }

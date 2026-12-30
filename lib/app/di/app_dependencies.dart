@@ -12,8 +12,9 @@ import '../../features/trip/domain/repositories/trip_repository.dart';
 import '../../features/vehicle/data/data_sources/mock_vehicle_data_source.dart';
 import '../../features/vehicle/data/repositories/vehicle_repository_impl.dart';
 import '../../features/vehicle/domain/repositories/vehicle_repository.dart';
+import '../../features/vehicle/presentation/car3d/car_model.dart';
 
-/// Satu-satunya tempat implementasi repository dipilih.
+/// Satu-satunya tempat implementasi repository dan pemuat mobil 3D dipilih.
 class AppDependencies {
   const AppDependencies({
     required this.vehicleRepository,
@@ -21,6 +22,7 @@ class AppDependencies {
     required this.documentRepository,
     required this.accountRepository,
     required this.settingsRepository,
+    required this.loadCarModel,
   });
 
   /// Data mobil masih contoh. Pengaturan sudah tersimpan sungguhan di ponsel.
@@ -30,6 +32,7 @@ class AppDependencies {
     documentRepository: const DocumentRepositoryImpl(MockDocumentDataSource()),
     accountRepository: const AccountRepositoryImpl(MockAccountDataSource()),
     settingsRepository: await SettingsRepositoryImpl.create(),
+    loadCarModel: CarModel.load,
   );
 
   final VehicleRepository vehicleRepository;
@@ -37,4 +40,5 @@ class AppDependencies {
   final DocumentRepository documentRepository;
   final AccountRepository accountRepository;
   final SettingsRepository settingsRepository;
+  final CarModelLoader loadCarModel;
 }

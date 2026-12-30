@@ -1,14 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../config/app_config.dart';
 import '../theme/app_dimens.dart';
-import 'brand_wordmark.dart';
+import 'page_header.dart';
 
 /// Kerangka halaman tab: header merek dan isi yang tidak tertutup navbar.
 class AppPage extends StatelessWidget {
-  const AppPage({super.key, required this.children, this.onRefresh});
+  const AppPage({super.key, required this.children, this.hero, this.onRefresh});
 
   final List<Widget> children;
+
+  /// Pembuka selebar layar sampai ke balik status bar. Memuat [PageHeader]
+  /// sendiri.
+  final Widget? hero;
+
   final RefreshCallback? onRefresh;
 
   @override
@@ -16,48 +20,32 @@ class AppPage extends StatelessWidget {
     final insets = MediaQuery.paddingOf(context);
     final list = ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        insets.top + AppSpacing.md,
-        AppSpacing.md,
-        insets.bottom + AppSpacing.md,
-      ),
+      padding: EdgeInsets.only(bottom: insets.bottom + AppSpacing.md),
       children: [
-        const Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppSpacing.md,
-          children: [
-            BrandWordmark(),
-            if (AppConfig.usesSampleData) _SampleDataLabel(),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.xl),
-        ...children,
+        hero ??
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                insets.top + AppSpacing.md,
+                AppSpacing.md,
+                AppSpacing.xl,
+              ),
+              child: const PageHeader(),
+            ),
+        for (final child in children)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            child: child,
+          ),
       ],
     );
-    if (onRefresh case final onRefresh?) {
-      return RefreshIndicator.adaptive(
+    return switch (onRefresh) {
+      null => list,
+      final onRefresh => RefreshIndicator.adaptive(
         onRefresh: onRefresh,
         edgeOffset: insets.top,
         child: list,
-      );
-    }
-    return list;
-  }
-}
-
-class _SampleDataLabel extends StatelessWidget {
-  const _SampleDataLabel();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Text(
-      'Data contoh',
-      style: theme.textTheme.labelMedium?.copyWith(
-        color: theme.colorScheme.onSurfaceVariant,
       ),
-    );
+    };
   }
 }

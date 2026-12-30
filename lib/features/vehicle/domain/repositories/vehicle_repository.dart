@@ -18,5 +18,7 @@ abstract interface class VehicleRepository {
 
   Future<void> setAlarmOn(bool on);
 
+  Future<void> setHoodOpen(bool open);
+
   Future<void> setLightMode(LightMode mode);
 }

@@ -2,12 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/large_text.dart';
-import '../../../../core/widgets/surface_card.dart';
 import '../../domain/entities/vehicle.dart';
 import 'light_mode_label.dart';
 
-class LightModeCard extends StatelessWidget {
-  const LightModeCard({
+class LightModeControl extends StatelessWidget {
+  const LightModeControl({
     super.key,
     required this.mode,
     required this.isPending,
@@ -21,8 +20,8 @@ class LightModeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return SurfaceCard(
-      padding: const EdgeInsets.all(AppSpacing.md),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

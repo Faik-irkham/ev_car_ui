@@ -16,13 +16,13 @@ void main() {
   testWidgets('setiap tab membuka halamannya', (tester) async {
     await tester.pumpWidget(KelanaApp(dependencies: fakeDependencies()));
     await tester.pumpAndSettle();
-    expect(find.text('352 km'), findsOneWidget);
+    expect(find.text('352'), findsOneWidget);
 
     for (final (label, content) in [
-      ('Mobil', 'Kap depan'),
+      ('Mobil', 'Pilih bagian mobil'),
       ('Dokumen', 'Riwayat servis'),
       ('Akun', 'Pengaturan'),
-      ('Beranda', '352 km'),
+      ('Beranda', '352'),
     ]) {
       await tester.tap(_tab(label));
       await tester.pumpAndSettle();
@@ -48,7 +48,7 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
 
-    expect(find.text('Kap depan'), findsOneWidget);
+    expect(find.textContaining('Pilih bagian mobil'), findsOneWidget);
   });
 
   testWidgets('rute tak dikenal bisa kembali ke Beranda', (tester) async {
@@ -63,7 +63,7 @@ void main() {
 
     await tester.tap(find.text('Kembali ke Beranda'));
     await tester.pumpAndSettle();
-    expect(find.text('352 km'), findsOneWidget);
+    expect(find.text('352'), findsOneWidget);
   });
 
   // go_router hanya mengenali MaterialApp dari material_ui. Dengan

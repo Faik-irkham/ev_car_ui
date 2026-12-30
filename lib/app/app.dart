@@ -8,6 +8,7 @@ import '../features/document/presentation/cubit/documents_cubit.dart';
 import '../features/document/presentation/cubit/service_history_cubit.dart';
 import '../features/settings/presentation/cubit/settings_cubit.dart';
 import '../features/trip/presentation/cubit/last_trip_cubit.dart';
+import '../features/vehicle/presentation/car3d/car_model.dart';
 import '../features/vehicle/presentation/cubit/vehicle_cubit.dart';
 import 'di/app_dependencies.dart';
 import 'router/app_router.dart';
@@ -39,6 +40,9 @@ class _KelanaAppState extends State<KelanaApp> {
     // Setiap cubit baru dibuat, dan datanya baru dimuat, saat pertama dipakai.
     return MultiBlocProvider(
       providers: [
+        RepositoryProvider<CarModelLoader>.value(
+          value: dependencies.loadCarModel,
+        ),
         BlocProvider(
           create: (_) => SettingsCubit(dependencies.settingsRepository),
         ),

@@ -23,10 +23,10 @@ abstract final class AppTheme {
 
   static const _textTheme = TextTheme(
     displayLarge: TextStyle(
-      fontSize: 64,
-      height: 1.1,
-      fontWeight: FontWeight.w700,
-      letterSpacing: -2,
+      fontSize: 168,
+      height: 0.95,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -10,
     ),
     headlineMedium: TextStyle(
       fontSize: 28,
@@ -77,6 +77,7 @@ abstract final class AppTheme {
         ),
       ).copyWith(side: _focusRing),
     ),
+    dividerTheme: const DividerThemeData(color: AppColors.outline),
     dialogTheme: DialogThemeData(
       backgroundColor: AppColors.surface,
       titleTextStyle: _textTheme.titleMedium?.copyWith(

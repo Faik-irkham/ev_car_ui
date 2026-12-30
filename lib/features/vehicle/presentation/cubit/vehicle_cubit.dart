@@ -56,6 +56,11 @@ class VehicleCubit extends Cubit<VehicleState> {
     (vehicle) => _repository.setAlarmOn(!vehicle.isAlarmOn),
   );
 
+  Future<void> toggleHood() => _perform(
+    VehicleAction.hood,
+    (vehicle) => _repository.setHoodOpen(!vehicle.isHoodOpen),
+  );
+
   Future<void> setLightMode(LightMode mode) =>
       _perform(VehicleAction.lights, (_) => _repository.setLightMode(mode));
 

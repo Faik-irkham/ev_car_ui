@@ -33,9 +33,9 @@ void main() {
 
     for (final text in [
       'Data contoh',
-      '352 km',
+      '352',
       'Baterai 72%',
-      'Mobil terkunci',
+      'Terkunci',
       '12 m',
       'Kantor ke Rumah',
       '10,2 km',
@@ -50,26 +50,26 @@ void main() {
     await tester.pumpAndSettle();
     vehicle.gate = Completer();
 
-    await tester.tap(find.text('Buka kunci'));
+    await tester.tap(find.text('Kunci'));
     await tester.pump();
     expect(find.text('Mengirim'), findsOneWidget);
-    expect(find.text('Mobil terkunci'), findsOneWidget);
+    expect(find.byIcon(Icons.lock_rounded), findsOneWidget);
 
     vehicle.gate!.complete();
     await tester.pumpAndSettle();
-    expect(find.text('Mobil tidak terkunci'), findsOneWidget);
+    expect(find.text('Terbuka'), findsOneWidget);
   });
 
-  testWidgets('sakelar AC dan alarm mengubah status', (tester) async {
+  testWidgets('ketukan pada AC dan alarm mengubah status', (tester) async {
     await open(tester);
     await tester.pumpAndSettle();
     expect(find.text('Menyala'), findsOneWidget);
 
-    await tester.tap(find.byType(Switch).first);
+    await tester.tap(find.text('AC'));
     await tester.pumpAndSettle();
     expect(find.text('Menyala'), findsNWidgets(2));
 
-    await tester.tap(find.byType(Switch).last);
+    await tester.tap(find.text('Alarm'));
     await tester.pumpAndSettle();
     expect(find.text('Mati'), findsOneWidget);
   });
@@ -79,10 +79,10 @@ void main() {
     await tester.pumpAndSettle();
     vehicle.failure = const ConnectionFailure();
 
-    await tester.tap(find.text('Buka kunci'));
+    await tester.tap(find.text('Kunci'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Kunci mobil gagal diubah'), findsOneWidget);
-    expect(find.text('Mobil terkunci'), findsOneWidget);
+    expect(find.text('Terkunci'), findsOneWidget);
   });
 
   testWidgets('memuat, gagal, lalu coba lagi', (tester) async {
@@ -98,7 +98,7 @@ void main() {
     vehicle.failure = null;
     await tester.tap(find.text('Coba lagi').first);
     await tester.pumpAndSettle();
-    expect(find.text('352 km'), findsOneWidget);
+    expect(find.text('352'), findsOneWidget);
 
     trip.failure = null;
     await tester.tap(find.text('Coba lagi'));
@@ -147,15 +147,19 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Data gagal diperbarui'), findsOneWidget);
-    expect(find.text('352 km'), findsOneWidget);
+    expect(find.text('352'), findsOneWidget);
   });
 
-  testWidgets('pembaca layar mendapat nama dan status sakelar', (tester) async {
+  testWidgets('pembaca layar mendapat nama dan status kontrol', (tester) async {
     await open(tester);
     await tester.pumpAndSettle();
 
-    final alarm = tester.getSemantics(find.byType(Switch).last);
+    final alarm = tester.getSemantics(find.text('Alarm'));
     expect(alarm.label, allOf(contains('Alarm'), contains('Menyala')));
+    expect(
+      alarm,
+      isSemantics(isButton: true, isToggled: true, hasTapAction: true),
+    );
     expect(
       find.bySemanticsLabel('Sketsa rute dari Kantor ke Rumah'),
       findsOneWidget,

@@ -60,13 +60,13 @@ void main() {
 
     await tester.tap(find.text('Beranda'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Buka kunci'));
+    await tester.tap(find.text('Kunci'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Batal'));
     await tester.pumpAndSettle();
     expect(vehicle.updateCount, 0);
 
-    await tester.tap(find.text('Buka kunci'));
+    await tester.tap(find.text('Kunci'));
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
@@ -75,12 +75,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Mobil tidak terkunci'), findsOneWidget);
+    expect(find.text('Terbuka'), findsOneWidget);
 
     await tester.tap(find.text('Kunci'));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
-    expect(find.text('Mobil terkunci'), findsOneWidget);
+    expect(find.text('Terkunci'), findsOneWidget);
   });
 
   testWidgets('lisensi terbuka dan bisa kembali', (tester) async {

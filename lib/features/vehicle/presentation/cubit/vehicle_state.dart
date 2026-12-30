@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/vehicle.dart';
 
-enum VehicleAction { refresh, lock, climate, alarm, lights }
+enum VehicleAction { refresh, lock, climate, alarm, lights, hood }
 
 sealed class VehicleState extends Equatable {
   const VehicleState();

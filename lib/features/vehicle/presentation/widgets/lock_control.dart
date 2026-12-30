@@ -2,10 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/widgets/state_fade.dart';
-import '../../../../core/widgets/surface_card.dart';
 
-class LockCard extends StatelessWidget {
-  const LockCard({
+class LockControl extends StatelessWidget {
+  const LockControl({
     super.key,
     required this.isLocked,
     required this.isPending,
@@ -20,8 +19,8 @@ class LockCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    return SurfaceCard(
-      padding: const EdgeInsets.all(AppSpacing.md),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
       child: Wrap(
         alignment: WrapAlignment.spaceBetween,
         crossAxisAlignment: WrapCrossAlignment.center,

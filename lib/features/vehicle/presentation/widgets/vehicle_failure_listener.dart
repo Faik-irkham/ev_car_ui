@@ -36,6 +36,7 @@ class VehicleFailureListener extends StatelessWidget {
     VehicleAction.lock => 'Kunci mobil gagal diubah. Statusnya masih sama.',
     VehicleAction.climate => 'AC gagal diubah. Statusnya masih sama.',
     VehicleAction.alarm => 'Alarm gagal diubah. Statusnya masih sama.',
+    VehicleAction.hood => 'Kap gagal digerakkan. Statusnya masih sama.',
     VehicleAction.lights => 'Lampu gagal diubah. Statusnya masih sama.',
   };
 }

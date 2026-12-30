@@ -120,4 +120,6 @@ AppDependencies fakeDependencies({
   ),
   accountRepository: AccountRepositoryImpl(account ?? FakeAccountDataSource()),
   settingsRepository: settings ?? FakeSettingsRepository(),
+  // Test berjalan tanpa GPU.
+  loadCarModel: () async => null,
 );

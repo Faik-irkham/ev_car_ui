@@ -39,6 +39,9 @@ class VehicleRepositoryImpl implements VehicleRepository {
   Future<void> setAlarmOn(bool on) => _update({'is_alarm_on': on});
 
   @override
+  Future<void> setHoodOpen(bool open) => _update({'is_hood_open': open});
+
+  @override
   Future<void> setLightMode(LightMode mode) =>
       _update({'light_mode': mode.name});
 
