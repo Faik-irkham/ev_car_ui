@@ -13,6 +13,6 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 2
 | Gambar mobil | Ilustrasi umum tampak atas | Belum ada aset final, dan bentuknya sengaja tidak meniru merek tertentu |
 | Permukaan | Solid, tanpa blur dan glow | Kontras teks tetap terjamin di seluruh area kartu |
 | Radius | 12 kontrol, 20 kartu, 28 navbar | Makin besar wadahnya, makin besar radiusnya |
-| Gerak | 220 ms, hanya saat status berubah | Menunjukkan perpindahan, dan mati saat Reduce Motion aktif |
+| Gerak | 220 ms, hanya saat status berubah: data selesai dimuat, tab berpindah, atau kontrol dikonfirmasi | Menunjukkan perpindahan, dan mati saat Reduce Motion aktif |
 
 Nilai warna, jarak, dan radius berada di `lib/core/theme/`. Widget tidak menulis nilai warna sendiri.

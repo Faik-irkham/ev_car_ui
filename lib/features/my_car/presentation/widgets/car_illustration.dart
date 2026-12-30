@@ -18,6 +18,7 @@ class CarIllustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
+      container: true,
       image: true,
       label: 'Ilustrasi mobil tampak atas',
       child: AspectRatio(

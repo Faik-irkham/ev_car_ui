@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_dimens.dart';
+import '../../../../core/widgets/state_fade.dart';
 import '../../../../core/widgets/surface_card.dart';
 
 class LockCard extends StatelessWidget {
@@ -30,9 +31,12 @@ class LockCard extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                isLocked ? Icons.lock_rounded : Icons.lock_open_rounded,
-                color: isLocked ? colors.primary : colors.onSurface,
+              StateFade(
+                stateKey: isLocked,
+                child: Icon(
+                  isLocked ? Icons.lock_rounded : Icons.lock_open_rounded,
+                  color: isLocked ? colors.primary : colors.onSurface,
+                ),
               ),
               const SizedBox(width: AppSpacing.md),
               Flexible(

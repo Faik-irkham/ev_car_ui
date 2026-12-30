@@ -15,10 +15,17 @@ class FakeVehicleDataSource implements VehicleDataSource {
 
   Failure? failure;
   Completer<void>? gate;
+  int fetchCount = 0;
   int updateCount = 0;
 
+  /// Menimpa field data mock, misalnya `{'is_hood_open': true}`.
+  Map<String, dynamic> overrides = const {};
+
   @override
-  Future<Map<String, dynamic>> fetchVehicle() => _respond(_mock.fetchVehicle);
+  Future<Map<String, dynamic>> fetchVehicle() {
+    fetchCount++;
+    return _respond(_mock.fetchVehicle);
+  }
 
   @override
   Future<Map<String, dynamic>> updateVehicle(Map<String, dynamic> changes) {
@@ -31,16 +38,18 @@ class FakeVehicleDataSource implements VehicleDataSource {
   ) async {
     await gate?.future;
     if (failure case final failure?) throw failure;
-    return request();
+    return {...await request(), ...overrides};
   }
 }
 
 class FakeTripDataSource implements TripDataSource {
   Failure? failure;
   bool isEmpty = false;
+  int fetchCount = 0;
 
   @override
   Future<Map<String, dynamic>?> fetchLastTrip() async {
+    fetchCount++;
     if (failure case final failure?) throw failure;
     if (isEmpty) return null;
     return const MockTripDataSource(latency: Duration.zero).fetchLastTrip();

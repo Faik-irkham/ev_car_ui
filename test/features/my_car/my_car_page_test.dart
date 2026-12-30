@@ -138,6 +138,54 @@ void main() {
     }
   });
 
+  testWidgets('kap terbuka dan pengisi daya tercolok terlihat', (tester) async {
+    vehicle.overrides = {
+      'is_hood_open': true,
+      'battery': {
+        'level_percent': 72,
+        'health_percent': 97,
+        'range_km': 352,
+        'is_plugged_in': true,
+      },
+    };
+    await open(tester);
+
+    expect(
+      find.bySemanticsLabel('Ilustrasi mobil tampak atas'),
+      findsOneWidget,
+    );
+    expect(find.text('Terbuka'), findsOneWidget);
+    expect(find.text('Dicolok'), findsOneWidget);
+    expect(
+      tester.widget<CarIllustration>(find.byType(CarIllustration)).isHoodOpen,
+      isTrue,
+    );
+  });
+
+  testWidgets('tab memudar, atau langsung berganti saat Reduce Motion', (
+    tester,
+  ) async {
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    await open(tester);
+
+    await tester.tap(find.text('Kontrol'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Nomor pelat'), findsOneWidget);
+    expect(find.text('Lampu depan'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('Nomor pelat'), findsNothing);
+
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ringkasan'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Nomor pelat'), findsOneWidget);
+    expect(find.text('Lampu depan'), findsNothing);
+  });
+
   for (final scale in [1.0, 1.3, 2.0]) {
     testWidgets('tidak overflow di lebar 320 dengan teks ${scale}x', (
       tester,

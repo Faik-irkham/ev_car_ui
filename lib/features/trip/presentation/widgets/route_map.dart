@@ -15,6 +15,7 @@ class RouteMap extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Semantics(
+      container: true,
       image: true,
       label: label,
       child: CustomPaint(

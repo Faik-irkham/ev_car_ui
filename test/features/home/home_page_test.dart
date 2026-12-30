@@ -120,4 +120,45 @@ void main() {
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
   });
+
+  testWidgets('tarik ke bawah memuat ulang mobil dan perjalanan', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.pumpAndSettle();
+
+    vehicle.overrides = {'parked_distance_meters': 1500};
+    await tester.fling(find.byType(ListView), const Offset(0, 600), 1000);
+    await tester.pumpAndSettle();
+
+    expect(vehicle.fetchCount, 2);
+    expect(trip.fetchCount, 2);
+    expect(find.text('1,5 km'), findsOneWidget);
+  });
+
+  testWidgets('muat ulang gagal mempertahankan status terakhir', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.pumpAndSettle();
+
+    vehicle.failure = const ConnectionFailure();
+    await tester.fling(find.byType(ListView), const Offset(0, 600), 1000);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Data gagal diperbarui'), findsOneWidget);
+    expect(find.text('352 km'), findsOneWidget);
+  });
+
+  testWidgets('pembaca layar mendapat nama dan status sakelar', (tester) async {
+    await open(tester);
+    await tester.pumpAndSettle();
+
+    final alarm = tester.getSemantics(find.byType(Switch).last);
+    expect(alarm.label, allOf(contains('Alarm'), contains('Menyala')));
+    expect(
+      find.bySemanticsLabel('Sketsa rute dari Kantor ke Rumah'),
+      findsOneWidget,
+    );
+  });
 }
